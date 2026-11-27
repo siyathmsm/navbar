@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body{
+            background-color: #f4f7f6;
+            min-height: 100vh;
+        }
+        .navbar{
+            display: flex;
+            background: #80a0e7;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            position: sticky;
+            top: 15px;
+            border-radius: 50px;
+            margin: 0 30px;
+        }
+
+        .hero h1{
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p{
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e0e6f5;
+        }
+        .logo{
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .nav-links{
+            list-style: none;
+            display: flex;
+        }
+        .nav-links li{
+            position: relative;
+        }
+
+        .nav-links a{
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: white;
+        }
+        .nav-links a:hover{
+            background: #1e3f8a;
+        }
+
+        .dropdown-menu{
+            display: none;
+            position: absolute;
+            background: #122b61;
+            list-style: none;
+            min-width: 180px;
+        }
+
+        .dropdown:hover .dropdown-menu{
+            display: block;
+        }
+
+        .hero{
+            display: flex;
+            background: linear-gradient(135deg, #122b61, #274b9f);
+            color: white;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .hero-btn{
+            background: white;
+            color: #122b61;
+            padding: 14px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero-btn:hover{
+            background: #e0e6f5;
+        }
+        .contact-section{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .form-container{
+            background: white;
+            padding: 35px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 8px;
+        }
+
+        .form-container h2{
+            color: #122b61;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-row{
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row input{
+            flex: 1;
+        }
+
+        input, textarea{
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus{
+            border-color: #122b61;
+        }
+
+        textarea{
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 20px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background: #122b61;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #1e3f8a;
+            /*background: white;
+            color: #122b61;
+            border: 1px solid #122b61;*/
+        }
+
+        .social-links{
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .footer{
+            background: #122b61;
+            color: white;
+            padding: 50px 30px;
+        }
+        .social-links a{
+            display: flex;
+            text-decoration: none;
+            background: #1e3f8a;
+            color: white;
+            border-radius: 50%;
+            height: 36px;
+            width: 36px;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover{
+            background: white;
+            color: #122b61;
+            transform: translateY(-3px);
+        }
+        .copyright-bar{
+            background: #05122e;
+            color: #e0e6f5;
+            text-align: center;
+            font-size: 14px;
+            padding: 15px 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            Learnium
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="">Home</a></li>
+            <li><a href="">About</a></li>
+
+            <li class="dropdown">
+                <a href="">Courses</a>
+                <ul class="dropdown-menu">
+                    <li><a href="">Graphic Design</a></li>
+                    <li><a href="">Web Development</a></li>
+                    <li><a href="">English Course</a></li>
+                    <li><a href="">Database System</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="">Contact</a>
+                <ul class="dropdown-menu">
+                    <li><a href="">Email</a></li>
+                    <li><a href="">Whatsapp</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Build Your Future With US</h1>
+            <p>Explore industry-focused courses in IT, Design and Web Development to kickstart your career today.</p>
+            <a href="" class="hero-btn">Get Started</a>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="form-container">
+            <h2>Contact Us</h2>
+            <form action="">
+                <div class="form-row">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" name="" id="" placeholder="Your Email" required>
+                </div>
+
+                <textarea name="" id="" placeholder="Write your message..." required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Learnium</h3>
+                <p>Explore industry-focused courses in IT, Design and Web Development to kickstart your career today.</p>
+
+                <div class="social-links">
+                    <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href=""><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href=""><i class="fa-brands fa-instagram"></i></a>
+                    <a href=""><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="copyright-bar">
+        &copy; 2026 Learnium | All Rights Reserved
+    </div>
+</body>
+</html>
